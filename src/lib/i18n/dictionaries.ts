@@ -63,7 +63,6 @@ const en = {
     eyebrow: "In the house",
     title: "Small comforts, done properly.",
     items: [
-      { k: "Jacuzzi", v: "For after a long massage." },
       { k: "Steam bath", v: "Good before a body scrub." },
       { k: "Showers", v: "Freshen up before you leave." },
       { k: "Fully air-conditioned", v: "Every room, every season." },
@@ -285,7 +284,6 @@ const hi: Dict = {
     eyebrow: "यहाँ मिलेगा",
     title: "छोटी सुविधाएँ, पूरी तरह से।",
     items: [
-      { k: "जकूज़ी", v: "लंबी मसाज के बाद के लिए।" },
       { k: "स्टीम बाथ", v: "बॉडी स्क्रब से पहले अच्छा।" },
       { k: "शावर", v: "जाने से पहले फ़्रेश हो जाइए।" },
       { k: "पूरी तरह एसी", v: "हर कमरा, हर मौसम।" },
