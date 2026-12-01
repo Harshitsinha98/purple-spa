@@ -9,6 +9,7 @@ import { Marquee } from "@/components/ui/marquee";
 import { NumberTicker } from "@/components/ui/number-ticker";
 import { EASE, Magnetic, MaskLines, Reveal, Spotlight } from "@/components/site/motion";
 import { useOpenStatus } from "@/components/site/open-status";
+import { PoweredByInfiskies } from "@/components/site/powered-by";
 import { useLocale } from "@/lib/i18n/locale-provider";
 import { fmtClock, mapsHref, prettyPhone, telHref, waHref } from "@/lib/format";
 import type { Catalog } from "@/lib/types";
@@ -248,7 +249,10 @@ export function SiteFooter({ catalog }: { catalog: Catalog }) {
         </div>
       </div>
       <div className="border-t border-ivory/10">
-        <p className="mx-auto max-w-7xl px-5 py-6 text-xs md:px-8">© {s.business_name}. {t.footer.rights}</p>
+        <div className="mx-auto flex max-w-7xl flex-col gap-4 px-5 py-6 text-xs md:flex-row md:items-center md:justify-between md:px-8">
+          <p>© {s.business_name}. {t.footer.rights}</p>
+          <PoweredByInfiskies />
+        </div>
       </div>
     </footer>
   );
