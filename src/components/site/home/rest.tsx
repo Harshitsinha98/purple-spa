@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { ArrowRight, ArrowUpRight, Bath, CircleParking, CloudFog, MapPin, MessageCircle, Phone, ShowerHead, Snowflake, Star, Users } from "lucide-react";
+import { ArrowRight, ArrowUpRight, CircleParking, CloudFog, MapPin, MessageCircle, Phone, ShowerHead, Snowflake, Star, Users } from "lucide-react";
 import { Marquee } from "@/components/ui/marquee";
 import { NumberTicker } from "@/components/ui/number-ticker";
 import { EASE, Magnetic, MaskLines, Reveal, Spotlight } from "@/components/site/motion";
@@ -17,7 +17,7 @@ import { cn } from "@/lib/utils";
 
 /* ───────────── Facilities ───────────── */
 
-const ICONS = [Bath, CloudFog, ShowerHead, Snowflake, CircleParking, Users];
+const ICONS = [CloudFog, ShowerHead, Snowflake, CircleParking, Users];
 
 export function Facilities() {
   const { t } = useLocale();
@@ -42,7 +42,7 @@ export function Facilities() {
           {t.facilities.items.map((f, i) => {
             const Icon = ICONS[i] ?? Star;
             return (
-              <Reveal key={f.k} delay={(i % 2) * 0.08} className="h-full">
+              <Reveal key={f.k} delay={(i % 2) * 0.08} className={i === t.facilities.items.length - 1 && i % 2 === 0 ? "h-full md:col-span-4" : "h-full"}>
                 <Spotlight className="h-full rounded-[1.75rem] border border-ivory/10 bg-ivory/[0.04]" color="rgba(177,74,237,0.22)">
                   <div className="flex h-full flex-col justify-between gap-6 p-6">
                     <span className="grid size-12 place-items-center rounded-2xl bg-gold/15 text-gold"><Icon className="size-5" aria-hidden /></span>
