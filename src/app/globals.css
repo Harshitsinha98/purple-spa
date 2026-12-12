@@ -223,6 +223,14 @@ html.lenis, html.lenis body { height: auto; }
   --ifx-b: var(--color-orchid);
   --ifx-c: var(--color-magenta);
   --ifx-base: color-mix(in oklab, var(--color-ivory) 80%, transparent);
+  --ifx-stroke: var(--color-ivory);
+}
+.ifx--ink {
+  --ifx-a: var(--color-magenta);
+  --ifx-b: var(--color-orchid);
+  --ifx-c: var(--color-gold);
+  --ifx-base: var(--color-ink);
+  --ifx-stroke: var(--color-ink);
 }
 @keyframes ifx-wave {
   0%, 60%, 100% { transform: translateY(0) scale(1); color: var(--ifx-base); text-shadow: none; }
