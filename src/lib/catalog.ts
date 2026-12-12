@@ -16,7 +16,7 @@ export const DEFAULT_SETTINGS: Settings = {
   maps_query: "6CGP+36 Bhopal, Madhya Pradesh",
   instagram_url: null,
   timezone: "Asia/Kolkata",
-  open_time: "10:00:00",
+  open_time: "10:30:00",
   close_time: "20:30:00",
   slot_interval_min: 30,
   buffer_min: 10,
