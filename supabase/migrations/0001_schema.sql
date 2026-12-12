@@ -32,7 +32,7 @@ create table if not exists settings (
   maps_query text not null default '6CGP+36 Bhopal, Madhya Pradesh',
   instagram_url text,
   timezone text not null default 'Asia/Kolkata',
-  open_time time not null default '10:00',
+  open_time time not null default '10:30',
   close_time time not null default '20:30',
   slot_interval_min int not null default 30 check (slot_interval_min between 5 and 120),
   buffer_min int not null default 10 check (buffer_min between 0 and 60),
