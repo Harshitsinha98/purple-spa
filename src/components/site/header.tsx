@@ -7,6 +7,7 @@ import { AnimatePresence, motion, useMotionValueEvent, useScroll, useSpring } fr
 import { ArrowRight, Menu, X } from "lucide-react";
 import { useLocale } from "@/lib/i18n/locale-provider";
 import { useSession } from "@/hooks/use-session";
+import { PoweredByInfiskies } from "@/components/site/powered-by";
 import { cn } from "@/lib/utils";
 
 /** Transparent at the top of the home page, dark glass once scrolling; ivory on inner pages. Always visible. */
@@ -54,12 +55,15 @@ export function SiteHeader({ solid = false }: { solid?: boolean }) {
       >
         {!solid && <motion.div aria-hidden style={{ scaleX: progress }} className="absolute inset-x-0 bottom-0 h-px origin-left bg-gold" />}
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 md:h-[72px] md:px-8">
-          <Link href="/" onClick={() => setOpen(false)} className="flex min-w-0 items-center gap-2.5" aria-label="The Purple Skin Friendly Salon and Spa, home">
-            <Image src="/icons/icon-192.png" alt="" width={34} height={34} className="shrink-0 rounded-full" />
-            <span className="truncate whitespace-nowrap font-display text-lg leading-none md:text-xl">
-              The Purple <span className="italic text-gold">Spa</span>
-            </span>
-          </Link>
+          <div className="flex min-w-0 flex-col gap-1">
+            <Link href="/" onClick={() => setOpen(false)} className="flex min-w-0 items-center gap-2.5" aria-label="The Purple Skin Friendly Salon and Spa, home">
+              <Image src="/icons/icon-192.png" alt="" width={34} height={34} className="shrink-0 rounded-full" />
+              <span className="truncate whitespace-nowrap font-display text-lg leading-none md:text-xl">
+                The Purple <span className="italic text-gold">Spa</span>
+              </span>
+            </Link>
+            <PoweredByInfiskies tone={dark ? "light" : "ink"} className="pl-[44px]" />
+          </div>
 
           <nav className="hidden items-center gap-8 md:flex" aria-label="Main">
             {links.map((l) => (

@@ -59,7 +59,7 @@ function Mark() {
       <motion.path
         d={INFINITY}
         fill="none"
-        stroke="var(--color-ivory)"
+        stroke="var(--ifx-stroke)"
         strokeWidth={7}
         strokeLinejoin="round"
         initial={{ pathLength: 0 }}
@@ -72,8 +72,8 @@ function Mark() {
   );
 }
 
-/** Animated "Powered by Infiskies" credit, styled for the dark footer. */
-export function PoweredByInfiskies() {
+/** Animated "Powered by Infiskies" credit, footer and navbar (light or ink tone). */
+export function PoweredByInfiskies({ tone = "light", className = "" }: { tone?: "light" | "ink"; className?: string }) {
   const [text, scramble] = useScramble(BRAND);
   return (
     <a
@@ -83,9 +83,9 @@ export function PoweredByInfiskies() {
       onMouseEnter={scramble}
       onFocus={scramble}
       aria-label="Powered by Infiskies"
-      className="ifx group inline-flex w-fit items-center gap-1.5 whitespace-nowrap text-[0.6rem] font-semibold uppercase tracking-[0.28em]"
+      className={`ifx group inline-flex w-fit items-center gap-1 whitespace-nowrap text-[0.5rem] font-semibold uppercase tracking-[0.28em] sm:text-[0.54rem] ${tone === "ink" ? "ifx--ink" : ""} ${className}`}
     >
-      <span aria-hidden className="text-ivory/50 transition-colors duration-300 group-hover:text-ivory/80">Powered by</span>
+      <span aria-hidden className={tone === "ink" ? "text-ink/50 transition-colors duration-300 group-hover:text-ink/80" : "text-ivory/50 transition-colors duration-300 group-hover:text-ivory/80"}>Powered by</span>
       <Mark />
       <span aria-hidden className="ifx-word relative inline-flex font-bold">
         {text.split("").map((c, i) => (
